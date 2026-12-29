@@ -1,0 +1,3206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Harshit Official Studio | HARSH AI v11.0 (MARK XI)</title>
+  <meta name="description" content="Harshit Official Studio — Futuristic showcase for HARSH AI v11.0 (MARK XI), upcoming YouTube launches, sci-fi web games, and interactive File Hub." />
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET (Zero External Dependencies)
+    ===================================================================== */
+    :root {
+      --bg-obsidian: #050a14;
+      --bg-deep: #081224;
+      --bg-panel: rgba(10, 20, 40, 0.78);
+      --bg-panel-strong: rgba(8, 16, 32, 0.94);
+      --border-cyan: rgba(0, 229, 255, 0.22);
+      --border-cyan-bright: rgba(0, 229, 255, 0.58);
+      --cyan: #00e5ff;
+      --cyan-soft: #7ceeff;
+      --blue: #3b82f6;
+      --blue-deep: #1d4ed8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-glow: 0 0 24px rgba(0, 229, 255, 0.22);
+      --shadow-card: 0 12px 34px rgba(0, 0, 0, 0.48);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 22%, rgba(59, 130, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(0, 229, 255, 0.08), transparent 42%);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Subtle animated HUD grid backdrop */
+    .hud-grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35));
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35));
+    }
+
+    /* Smooth zoomable page container (keeps fixed dock & modals crisp) */
+    #pageZoomRoot {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transform-origin: top center;
+      transition: transform 0.18s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Reusable glass panels & buttons */
+    .glass {
+      background: linear-gradient(145deg, rgba(12, 24, 48, 0.84), rgba(5, 11, 24, 0.92));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-cyan);
+      box-shadow: var(--shadow-card);
+    }
+
+    .glass-interactive {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-interactive:hover {
+      border-color: var(--border-cyan-bright);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18), var(--shadow-card);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 100%);
+      color: #03101f;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: 12px;
+      background: rgba(10, 22, 46, 0.85);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan-soft);
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      color: #fff;
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.52rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #fda4af;
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.24);
+      border-color: var(--rose);
+    }
+
+    .input-hud {
+      width: 100%;
+      padding: 0.68rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(4, 9, 20, 0.9);
+      border: 1px solid rgba(0, 229, 255, 0.26);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .input-hud::placeholder { color: var(--text-dim); }
+    .input-hud:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 0 1.5rem; }
+    }
+
+    /* =====================================================================
+       HEADER & NAVIGATION
+    ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(5, 10, 20, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.18);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 68px;
+      padding: 0.55rem 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(0, 229, 255, 0.18), rgba(59, 130, 246, 0.12));
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.24);
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .brand-title span { color: var(--cyan); }
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--cyan-soft);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .mark-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.64rem;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      background: rgba(10, 22, 44, 0.9);
+      color: var(--cyan-soft);
+    }
+    .mode-pill.admin-active {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+
+    /* Search & Filter Bar */
+    .toolbar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 0.5rem 0 0.8rem;
+      border-top: 1px solid rgba(0, 229, 255, 0.08);
+    }
+    @media (min-width: 820px) {
+      .toolbar-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 440px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--cyan);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    .search-wrap input {
+      padding-left: 2.55rem;
+      padding-top: 0.52rem;
+      padding-bottom: 0.52rem;
+      font-size: 0.86rem;
+    }
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .filter-tab {
+      padding: 0.42rem 0.88rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      background: rgba(9, 19, 38, 0.72);
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+    .filter-tab:hover {
+      color: #fff;
+      border-color: rgba(0, 229, 255, 0.5);
+    }
+    .filter-tab.active {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #04101f;
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+    }
+
+    /* =====================================================================
+       HERO / UPCOMING LAUNCH SPOTLIGHT
+    ===================================================================== */
+    .hero-section {
+      padding: 2rem 0 1.4rem;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.88fr;
+        gap: 2rem;
+      }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.34rem 0.82rem;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 0.9rem;
+    }
+    .hero-title .accent {
+      background: linear-gradient(90deg, var(--cyan), #60a5fa, var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 60ch;
+      margin-bottom: 1.35rem;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    /* Spotlight Card */
+    .spotlight-card {
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      border-color: rgba(0, 229, 255, 0.38);
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+    .spotlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .spotlight-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .spotlight-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+    .spotlight-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .countdown-box {
+      padding: 0.85rem;
+      border-radius: 14px;
+      background: rgba(4, 9, 20, 0.86);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      margin-bottom: 0.9rem;
+    }
+    .countdown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--cyan-soft);
+      margin-bottom: 0.55rem;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      text-align: center;
+    }
+    .cd-cell {
+      background: rgba(12, 24, 48, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.16);
+      border-radius: 10px;
+      padding: 0.5rem 0.25rem;
+    }
+    .cd-num {
+      font-family: var(--font-mono);
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .cd-num.cyan { color: var(--cyan); }
+    .cd-lbl {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       SECTION HEADERS
+    ===================================================================== */
+    .section-block {
+      padding: 2rem 0;
+      border-top: 1px solid rgba(0, 229, 255, 0.12);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .section-title {
+      font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      color: #fff;
+    }
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+    .count-chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(10, 22, 46, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      color: var(--cyan-soft);
+    }
+
+    /* =====================================================================
+       COLLAPSIBLE 3-STEP GUIDE & FILE HUB
+    ===================================================================== */
+    .guide-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .guide-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1.2rem;
+      text-align: left;
+      color: var(--cyan-soft);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: background 0.16s ease;
+    }
+    .guide-toggle:hover { background: rgba(0, 229, 255, 0.06); }
+    .guide-body {
+      padding: 0 1.2rem 1.2rem;
+      border-top: 1px solid rgba(0, 229, 255, 0.12);
+      display: grid;
+      gap: 0.85rem;
+    }
+    @media (min-width: 780px) {
+      .guide-body {
+        grid-template-columns: repeat(3, 1fr);
+        padding-top: 1rem;
+      }
+    }
+    .guide-step {
+      padding: 0.95rem;
+      border-radius: 12px;
+      background: rgba(4, 9, 20, 0.76);
+      border: 1px solid rgba(0, 229, 255, 0.16);
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    .guide-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+    .guide-step code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* Dropzone */
+    .upload-panel {
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      margin-bottom: 1.4rem;
+      border-color: rgba(0, 229, 255, 0.35);
+    }
+    .drop-zone {
+      border: 2px dashed rgba(0, 229, 255, 0.45);
+      border-radius: var(--radius-md);
+      background: rgba(4, 9, 20, 0.72);
+      padding: 1.65rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 1rem;
+    }
+    .drop-zone:hover, .drop-zone.drag-active {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.22);
+    }
+    .drop-icon {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+    .drop-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #fff;
+    }
+    .drop-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .selected-files-tag {
+      margin-top: 0.65rem;
+      display: inline-block;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+    }
+    .form-grid {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    @media (min-width: 680px) {
+      .form-grid.cols-3 { grid-template-columns: 1.3fr 1fr 1fr; }
+      .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--cyan-soft);
+      margin-bottom: 0.3rem;
+    }
+    .storage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(4, 9, 20, 0.75);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+    }
+    .storage-bar strong { color: var(--cyan); }
+
+    /* Locked Gate Box */
+    .locked-gate {
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      border: 2px dashed rgba(0, 229, 255, 0.32);
+      margin-bottom: 1.3rem;
+    }
+    .locked-gate .gate-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 0.75rem;
+      border-radius: 16px;
+      background: rgba(4, 9, 20, 0.9);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
+    }
+
+    /* =====================================================================
+       CARD GRIDS (Releases & Files)
+    ===================================================================== */
+    .card-grid {
+      display: grid;
+      gap: 1.1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .card-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .item-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-banner {
+      position: relative;
+      aspect-ratio: 16 / 9.5;
+      background: #040914;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.32s ease;
+    }
+    .card-banner:hover img { transform: scale(1.04); }
+    .card-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5, 10, 20, 0.88) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid;
+    }
+    .badge-upcoming { background: rgba(0, 229, 255, 0.16); border-color: rgba(0, 229, 255, 0.55); color: var(--cyan); }
+    .badge-live { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .badge-beta { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.55); color: #fcd34d; }
+    .badge-youtube { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.55); color: #fda4af; }
+    .badge-cat {
+      background: rgba(5, 10, 20, 0.82);
+      border-color: rgba(0, 229, 255, 0.28);
+      color: var(--cyan-soft);
+    }
+    .banner-top-left { position: absolute; top: 0.65rem; left: 0.65rem; }
+    .banner-top-right { position: absolute; top: 0.65rem; right: 0.65rem; }
+    .banner-bottom-right {
+      position: absolute;
+      bottom: 0.55rem;
+      right: 0.6rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 8px;
+      background: rgba(5, 10, 20, 0.84);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--cyan);
+    }
+    .card-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.6rem;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan-soft);
+      opacity: 0.88;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(0, 229, 255, 0.12);
+    }
+    .card-actions .btn-secondary,
+    .card-actions .btn-primary,
+    .card-actions .btn-danger {
+      padding: 0.45rem 0.72rem;
+      font-size: 0.76rem;
+      border-radius: 9px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 2.2rem 1rem;
+      text-align: center;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* =====================================================================
+       FOOTER
+    ===================================================================== */
+    .site-footer {
+      margin-top: auto;
+      border-top: 1px solid rgba(0, 229, 255, 0.16);
+      background: rgba(5, 10, 20, 0.9);
+      padding: 1.4rem 0 4.5rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       FLOATING ZOOM CONTROL DOCK (Bottom-Right)
+    ===================================================================== */
+    .zoom-dock {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .zoom-dock-panel {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.3rem 0.45rem;
+      border-radius: 999px;
+      border-color: rgba(0, 229, 255, 0.45);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.22), 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+    .zoom-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(4, 9, 20, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      color: var(--cyan);
+      font-size: 1rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .zoom-btn:hover { background: rgba(0, 229, 255, 0.18); }
+    .zoom-btn:active { transform: scale(0.92); }
+    .zoom-pct {
+      min-width: 50px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      padding: 0 0.25rem;
+    }
+    .zoom-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04101f;
+      font-size: 1rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.42);
+    }
+
+    /* =====================================================================
+       MODALS (Auth, 4-Tab Manager, Details, Lightbox Zoom Viewer)
+    ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(2, 6, 14, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border-color: rgba(0, 229, 255, 0.42);
+      animation: modalIn 0.2s ease;
+    }
+    .modal-box.wide {
+      max-width: 820px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: rgba(5, 11, 24, 0.96);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.18);
+    }
+    .modal-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(15, 29, 58, 0.9);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { color: #fff; border-color: var(--cyan); }
+    .modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Manager Tabs */
+    .mgr-tabs {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.65rem 1rem 0;
+      background: rgba(4, 9, 20, 0.92);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.16);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mgr-tabs::-webkit-scrollbar { display: none; }
+    .mgr-tab {
+      padding: 0.6rem 0.95rem;
+      border-radius: 10px 10px 0 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .mgr-tab:hover { color: #fff; }
+    .mgr-tab.active {
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.09);
+      border-bottom-color: var(--cyan);
+    }
+
+    .list-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.78rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(4, 9, 20, 0.8);
+      border: 1px solid rgba(0, 229, 255, 0.16);
+      margin-bottom: 0.55rem;
+    }
+    .list-row-info { min-width: 0; flex: 1; }
+    .list-row-title { font-weight: 700; font-size: 0.88rem; color: #fff; }
+    .list-row-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+    .list-row-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+    /* Lightbox Full-Screen Zoom Viewer */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      background: rgba(2, 6, 14, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .lightbox.open { display: flex; }
+    .lb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.75rem 1rem;
+      background: rgba(7, 15, 32, 0.96);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.22);
+    }
+    .lb-title-wrap { min-width: 0; flex: 1; }
+    .lb-title { font-weight: 700; font-size: 0.92rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-sub { font-family: var(--font-mono); font-size: 0.7rem; color: var(--cyan-soft); }
+    .lb-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .lb-stage {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0.75rem;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .lb-stage.dragging { cursor: grabbing; }
+    .lb-target {
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      will-change: transform;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-target.no-anim { transition: none; }
+    .lb-footer {
+      padding: 0.5rem 1rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(7, 15, 32, 0.85);
+      border-top: 1px solid rgba(0, 229, 255, 0.14);
+    }
+
+    /* Shake animation for invalid password */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake { animation: shake 0.35s ease; }
+
+    /* Toast Notifications */
+    .toast-wrap {
+      position: fixed;
+      top: 5.2rem;
+      right: 1rem;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 320px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 0.68rem 1rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      background: rgba(8, 18, 38, 0.96);
+      color: #e0f2fe;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.success { border-color: rgba(16, 185, 129, 0.6); color: #a7f3d0; }
+    .toast.warn { border-color: rgba(245, 158, 11, 0.6); color: #fde68a; }
+    .toast.error { border-color: rgba(244, 63, 94, 0.6); color: #fecdd3; }
+
+    .hidden { display: none !important; }
+    .alert-box {
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      margin-bottom: 0.85rem;
+      text-align: center;
+    }
+    .note-box {
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      color: var(--cyan-soft);
+      margin-bottom: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background HUD Grid -->
+  <div class="hud-grid-bg" aria-hidden="true"></div>
+
+  <!-- Zoomable Main Page Root (Fixed Dock & Modals stay outside so they stay crisp) -->
+  <div id="pageZoomRoot">
+
+    <!-- =================================================================
+         HEADER & NAVIGATION
+    ================================================================== -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <!-- Brand Emblem -->
+          <a href="#top" class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+                <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" stroke="#00e5ff" stroke-width="3" fill="rgba(0,229,255,0.1)"/>
+                <path d="M16 15V33M32 15V33M16 24H32" stroke="#00e5ff" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="3" fill="#ffffff"/>
+              </svg>
+            </div>
+            <div>
+              <div id="headerStudioName" class="brand-title">Harshit Official <span>Studio</span></div>
+              <div class="brand-sub">
+                <span class="pulse-dot"></span>
+                <span>HARSH AI v11.0</span>
+                <span class="mark-badge">MARK XI</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Right Action Buttons -->
+          <div class="header-actions">
+            <span id="headerModePill" class="mode-pill">Visitor Mode</span>
+            <button id="headerAddFilesBtn" type="button" class="btn-primary">+ Add Files</button>
+            <button id="headerAdminBtn" type="button" class="btn-secondary">Unlock Admin</button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Tabs -->
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input id="searchInput" type="search" class="input-hud" placeholder="Search launches, YouTube videos, projects, and uploaded files..." aria-label="Search studio content" />
+          </div>
+          <nav class="filter-tabs" aria-label="Category filters">
+            <button type="button" class="filter-tab active" data-filter="All">All</button>
+            <button type="button" class="filter-tab" data-filter="Upcoming">Upcoming</button>
+            <button type="button" class="filter-tab" data-filter="YouTube">YouTube</button>
+            <button type="button" class="filter-tab" data-filter="Files">Files</button>
+            <button type="button" class="filter-tab" data-filter="Guides">Guides</button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         MAIN CONTENT
+    ================================================================== -->
+    <main id="top" class="container">
+
+      <!-- HERO / UPCOMING LAUNCH SPOTLIGHT -->
+      <section class="hero-section">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="pulse-dot"></span>
+              <span id="heroModeText">Public Visitor View • Read-Only Showcase</span>
+            </div>
+            <h1 id="heroTitle" class="hero-title">
+              Harshit Official <span class="accent">Studio</span>
+            </h1>
+            <p id="heroTagline" class="hero-desc">
+              Command center for HARSH AI v11.0 (MARK XI), upcoming YouTube launches, sci-fi web game prototypes, and an interactive File Hub with full pinch-to-zoom preview.
+            </p>
+            <div class="hero-cta-row">
+              <button id="heroPreviewBtn" type="button" class="btn-primary">Preview Launch</button>
+              <a id="heroYouTubeBtn" href="https://www.youtube.com/" target="_blank" rel="noopener" class="btn-secondary">Watch on YouTube</a>
+              <button id="heroAddFilesBtn" type="button" class="btn-secondary">+ Add Files</button>
+            </div>
+          </div>
+
+          <!-- Featured Spotlight Card with Live Countdown -->
+          <div class="glass spotlight-card">
+            <div class="spotlight-top">
+              <span class="spotlight-label"><span class="pulse-dot"></span> Featured Launch Spotlight</span>
+              <span id="spotBadge" class="badge badge-upcoming">UPCOMING</span>
+            </div>
+            <h2 id="spotTitle" class="spotlight-title">HARSH AI v11.0 Public Launch</h2>
+            <p id="spotDesc" class="spotlight-desc">
+              Next-generation conversational HUD assistant with modular workflows, neon cyan interface, and offline-ready browser tools.
+            </p>
+            <div class="countdown-box">
+              <div class="countdown-header">
+                <span>LIVE COUNTDOWN</span>
+                <span id="spotDateText">--</span>
+              </div>
+              <div class="countdown-grid">
+                <div class="cd-cell"><div id="cdDays" class="cd-num">00</div><div class="cd-lbl">Days</div></div>
+                <div class="cd-cell"><div id="cdHours" class="cd-num">00</div><div class="cd-lbl">Hours</div></div>
+                <div class="cd-cell"><div id="cdMins" class="cd-num">00</div><div class="cd-lbl">Mins</div></div>
+                <div class="cd-cell"><div id="cdSecs" class="cd-num cyan">00</div><div class="cd-lbl">Secs</div></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+              <button id="spotOpenBtn" type="button" class="btn-primary" style="flex:1;">Open Release Details</button>
+              <button id="spotManageBtn" type="button" class="btn-secondary hidden">Edit Spotlight</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           UPCOMING DROPS & YOUTUBE SHOWCASE GRID
+      ================================================================ -->
+      <section id="releases-section" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Showcase Feed</div>
+            <h2 class="section-title">Upcoming Drops &amp; YouTube Showcase</h2>
+            <p class="section-sub">Explore featured releases, trailers, web game prototypes, and creative assets.</p>
+          </div>
+          <span id="releasesCountBadge" class="count-chip">0 Releases</span>
+        </div>
+        <div id="releasesGrid" class="card-grid"></div>
+      </section>
+
+      <!-- ===============================================================
+           CRYSTAL-CLEAR ENGLISH FILE HUB
+      ================================================================ -->
+      <section id="file-hub-section" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Interactive Storage</div>
+            <h2 class="section-title">Add Your Files Here</h2>
+            <p class="section-sub">Upload, organize, preview with pinch-to-zoom, and download files directly in your browser.</p>
+          </div>
+          <span id="filesCountBadge" class="count-chip">0 Files</span>
+        </div>
+
+        <!-- Collapsible 3-Step Guide -->
+        <div id="guide-section" class="glass guide-card">
+          <button id="guideToggleBtn" type="button" class="guide-toggle" aria-expanded="true">
+            <span>How to Add &amp; Save Files (3 Quick Steps)</span>
+            <span id="guideToggleLabel" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--cyan);">Hide ▲</span>
+          </button>
+          <div id="guideBody" class="guide-body">
+            <div class="guide-step">
+              <div class="guide-step-num">STEP 1 — UNLOCK ADMIN MODE</div>
+              <p>Click <strong>Unlock Admin</strong> in the header or tap <strong>+ Add Files</strong>. The default first-run password is <code>HARSHAI2026</code> (change it anytime inside Settings &amp; Security).</p>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-num">STEP 2 — UPLOAD YOUR FILES</div>
+              <p>Tap the glowing upload zone (or drag &amp; drop files) to add images, videos, HTML, JS, Python, PDF, or audio files straight from Android Chrome or your PC.</p>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-num">STEP 3 — EXPORT FOR GITHUB PAGES</div>
+              <p>Open <strong>Admin Manager → Backup &amp; Export</strong> to download a ready-to-upload <code>index.html</code> for GitHub Pages with all your releases, settings, and updated password hash.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Storage Readout -->
+        <div class="storage-bar">
+          <span id="storageEngineText">Storage Engine: <strong>IndexedDB (HarshitStudioDB)</strong></span>
+          <span id="storageStatsText">Files: <strong>0</strong> | Used: <strong>0.00 MB</strong></span>
+        </div>
+
+        <!-- Locked Visitor Gate -->
+        <div id="lockedUploadGate" class="glass locked-gate">
+          <div class="gate-icon">🔒</div>
+          <h3 style="font-size:1.05rem; color:#fff; margin-bottom:0.3rem;">Upload Zone Locked (Visitor Mode)</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted); max-width:520px; margin:0 auto 1rem;">
+            Public visitors can browse, search, zoom, preview, and download files. Unlock Admin Mode to upload new files or delete existing items.
+          </p>
+          <button id="gateUnlockBtn" type="button" class="btn-primary">Unlock Admin to Upload Files</button>
+        </div>
+
+        <!-- Unlocked Admin Upload Panel -->
+        <div id="unlockedUploadPanel" class="glass upload-panel hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.9rem;">
+            <div>
+              <h3 style="font-size:1rem; color:#6ee7b7; font-weight:700;">Admin Upload Zone Unlocked</h3>
+              <p style="font-size:0.78rem; color:var(--text-muted);">Files are saved locally in IndexedDB with automatic localStorage fallback.</p>
+            </div>
+            <button id="openManagerQuickBtn" type="button" class="btn-secondary">Open Studio Manager</button>
+          </div>
+
+          <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Tap or drag and drop files to upload">
+            <input id="fileInput" type="file" multiple accept="*/*" class="hidden" />
+            <div class="drop-icon">📂</div>
+            <div class="drop-title">Tap to Select Files or Drag &amp; Drop Here</div>
+            <div class="drop-sub">Supports Images, Videos, Audio, HTML, JS, Python, PDF, JSON, Markdown, and more</div>
+            <div id="selectedFilesBadge" class="selected-files-tag hidden"></div>
+          </div>
+
+          <form id="uploadFileForm">
+            <div class="form-grid cols-3">
+              <div class="field">
+                <label for="ufTitle">Title (optional for batch upload)</label>
+                <input id="ufTitle" type="text" class="input-hud" placeholder="e.g. HARSH AI Launch Poster" />
+              </div>
+              <div class="field">
+                <label for="ufCategory">Category</label>
+                <select id="ufCategory" class="input-hud">
+                  <option value="App/Tool">App/Tool</option>
+                  <option value="Video/YouTube">Video/YouTube</option>
+                  <option value="Code">Code</option>
+                  <option value="Image/Poster">Image/Poster</option>
+                  <option value="Document">Document</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ufTags">Tags (comma separated)</label>
+                <input id="ufTags" type="text" class="input-hud" placeholder="hud, poster, v11" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0.85rem;">
+              <label for="ufNotes">Notes / Description</label>
+              <textarea id="ufNotes" rows="2" class="input-hud" placeholder="Add a short description or usage note for this file..."></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+              <button type="submit" class="btn-primary">Save File(s) to Hub</button>
+              <button type="button" id="clearSelectedFilesBtn" class="btn-secondary hidden">Clear Selection</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Uploaded Files Grid -->
+        <div id="filesGrid" class="card-grid"></div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color:#fff;">Harshit Official Studio</strong> — HARSH AI v11.0 (MARK XI)
+        </div>
+        <div style="display:flex; gap:1rem;">
+          <a id="footerYouTubeLink" href="https://www.youtube.com/" target="_blank" rel="noopener" style="color:var(--cyan-soft);">YouTube</a>
+          <a href="#file-hub-section" style="color:var(--cyan-soft);">File Hub</a>
+          <a href="#guide-section" style="color:var(--cyan-soft);">Quick Guide</a>
+        </div>
+      </div>
+    </footer>
+  </div><!-- /#pageZoomRoot -->
+
+  <!-- =================================================================
+       FLOATING ZOOM CONTROL DOCK (Fixed Bottom-Right)
+  ================================================================== -->
+  <div class="zoom-dock" aria-label="Page Zoom Controls">
+    <div id="zoomDockPanel" class="glass zoom-dock-panel">
+      <button id="pageZoomOutBtn" type="button" class="zoom-btn" title="Zoom Out (Ctrl -)" aria-label="Zoom out">−</button>
+      <button id="pageZoomPctBtn" type="button" class="zoom-pct" title="Reset Zoom (Ctrl 0)">100%</button>
+      <button id="pageZoomInBtn" type="button" class="zoom-btn" title="Zoom In (Ctrl +)" aria-label="Zoom in">+</button>
+      <button id="pageZoomResetBtn" type="button" class="zoom-btn" title="Reset Zoom to 100%" aria-label="Reset zoom">↺</button>
+    </div>
+    <button id="zoomDockToggleBtn" type="button" class="zoom-toggle" title="Collapse or expand zoom dock" aria-label="Toggle zoom dock">
+      🔍
+    </button>
+  </div>
+
+  <!-- =================================================================
+       INTERACTIVE FULL-SCREEN LIGHTBOX ZOOM VIEWER
+  ================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="File Preview Lightbox">
+    <div class="lb-toolbar">
+      <div class="lb-title-wrap">
+        <div id="lbTitle" class="lb-title">Preview</div>
+        <div id="lbSub" class="lb-sub"></div>
+      </div>
+      <div class="lb-controls">
+        <!-- Image zoom buttons -->
+        <div id="lbImgControls" class="hidden" style="display:flex; align-items:center; gap:0.3rem;">
+          <button id="lbZoomOutBtn" type="button" class="btn-secondary" style="padding:0.38rem 0.65rem;">−</button>
+          <span id="lbZoomPct" style="font-family:var(--font-mono); font-size:0.78rem; min-width:44px; text-align:center;">100%</span>
+          <button id="lbZoomInBtn" type="button" class="btn-secondary" style="padding:0.38rem 0.65rem;">+</button>
+          <button id="lbZoomResetBtn" type="button" class="btn-secondary" style="padding:0.38rem 0.65rem;">Reset</button>
+        </div>
+        <!-- HTML toggle -->
+        <button id="lbHtmlToggleBtn" type="button" class="btn-secondary hidden" style="padding:0.38rem 0.7rem;">View Source</button>
+        <!-- Code font controls -->
+        <div id="lbCodeControls" class="hidden" style="display:flex; align-items:center; gap:0.3rem;">
+          <button id="lbFontDecBtn" type="button" class="btn-secondary" style="padding:0.38rem 0.6rem;">A−</button>
+          <button id="lbFontIncBtn" type="button" class="btn-secondary" style="padding:0.38rem 0.6rem;">A+</button>
+          <button id="lbCopyCodeBtn" type="button" class="btn-secondary" style="padding:0.38rem 0.7rem;">Copy Code</button>
+        </div>
+        <!-- PDF Open in New Tab -->
+        <a id="lbNewTabBtn" href="#" target="_blank" rel="noopener" class="btn-secondary hidden" style="padding:0.38rem 0.7rem;">Open in New Tab</a>
+        <button id="lbDownloadBtn" type="button" class="btn-secondary" style="padding:0.38rem 0.7rem;">Download</button>
+        <button id="lbCloseBtn" type="button" class="btn-danger" style="padding:0.38rem 0.75rem;">Close</button>
+      </div>
+    </div>
+    <div id="lbStage" class="lb-stage">
+      <div id="lbTarget" class="lb-target"></div>
+    </div>
+    <div id="lbFooter" class="lb-footer">
+      Pinch to zoom • Double-tap to toggle 1x / 2.2x • Scroll wheel zoom • Drag to pan when zoomed in
+    </div>
+  </div>
+
+  <!-- =================================================================
+       RELEASE DETAILS MODAL
+  ================================================================== -->
+  <div id="detailsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Release Details">
+    <div class="glass modal-box" style="max-width:560px;">
+      <div class="modal-head">
+        <div id="detModalTitle" class="modal-title">Release Details</div>
+        <button id="detCloseBtn" type="button" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="detModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       ADMIN LOGIN MODAL (Pure-JS SHA-256)
+  ================================================================== -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Admin Login">
+    <div id="authCard" class="glass modal-box">
+      <div class="modal-head">
+        <div class="modal-title">Admin Security Gate</div>
+        <button id="authCloseBtn" type="button" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align:center; margin-bottom:1rem;">
+          <div style="font-size:2rem; margin-bottom:0.35rem;">🛡️</div>
+          <div style="font-weight:800; color:#fff; font-size:1.05rem;">HARSH AI — Unlock Admin Mode</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.2rem;">Enter your studio password to manage releases, files, and settings.</p>
+        </div>
+        <div id="authAlert" class="alert-box hidden"></div>
+        <form id="authForm">
+          <div class="field" style="margin-bottom:0.8rem;">
+            <label for="authPwInput">Admin Password</label>
+            <div style="position:relative;">
+              <input id="authPwInput" type="password" class="input-hud" style="padding-right:3.2rem;" placeholder="Enter password" autocomplete="current-password" required />
+              <button id="authPwToggleBtn" type="button" style="position:absolute; right:0.6rem; top:50%; transform:translateY(-50%); color:var(--cyan-soft); font-size:0.78rem; font-weight:600;">Show</button>
+            </div>
+          </div>
+          <div class="note-box">
+            First-time setup note: the default admin password is <strong>HARSHAI2026</strong>. Please change it inside <strong>Settings &amp; Security</strong> after unlocking.
+          </div>
+          <button id="authSubmitBtn" type="submit" class="btn-primary" style="width:100%;">Unlock Admin Mode</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       4-TAB ADMIN STUDIO MANAGER MODAL
+  ================================================================== -->
+  <div id="managerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Admin Studio Manager">
+    <div class="glass modal-box wide">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">Admin Studio Manager</div>
+          <div style="font-family:var(--font-mono); font-size:0.7rem; color:#6ee7b7;">Admin Mode Active • SHA-256 Protected</div>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button id="mgrLockBtn" type="button" class="btn-danger">Lock Admin</button>
+          <button id="mgrCloseBtn" type="button" class="modal-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="mgr-tabs" role="tablist">
+        <button type="button" class="mgr-tab active" data-tab="releases">1. Releases</button>
+        <button type="button" class="mgr-tab" data-tab="files">2. File Manager</button>
+        <button type="button" class="mgr-tab" data-tab="settings">3. Settings &amp; Security</button>
+        <button type="button" class="mgr-tab" data-tab="export">4. Backup &amp; Export</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: Releases -->
+        <div id="tab-releases" class="mgr-panel">
+          <form id="releaseForm" class="glass" style="padding:1rem; border-radius:14px; margin-bottom:1.1rem;">
+            <input type="hidden" id="relEditId" />
+            <div style="font-weight:700; font-size:0.9rem; color:var(--cyan); margin-bottom:0.75rem;">Add or Edit Release Card</div>
+            <div class="form-grid cols-3">
+              <div class="field">
+                <label for="relTitle">Release Title *</label>
+                <input id="relTitle" type="text" class="input-hud" required placeholder="e.g. HARSH AI v11.0 Update" />
+              </div>
+              <div class="field">
+                <label for="relCategory">Category</label>
+                <select id="relCategory" class="input-hud">
+                  <option value="Upcoming">Upcoming</option>
+                  <option value="YouTube">YouTube</option>
+                  <option value="App/Tool">App/Tool</option>
+                  <option value="Game">Game</option>
+                  <option value="Poster/HUD">Poster/HUD</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="relStatus">Status Badge</label>
+                <select id="relStatus" class="input-hud">
+                  <option value="UPCOMING">UPCOMING</option>
+                  <option value="LIVE">LIVE</option>
+                  <option value="BETA">BETA</option>
+                  <option value="YOUTUBE">YOUTUBE</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="relDate">Release Date / Countdown Target</label>
+                <input id="relDate" type="datetime-local" class="input-hud" />
+              </div>
+              <div class="field">
+                <label for="relUrl">YouTube / External URL</label>
+                <input id="relUrl" type="url" class="input-hud" placeholder="https://www.youtube.com/..." />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label for="relTags">Tags (comma separated)</label>
+              <input id="relTags" type="text" class="input-hud" placeholder="ai, sci-fi, trailer" />
+            </div>
+            <div class="field" style="margin-bottom:0.85rem;">
+              <label for="relDesc">Description</label>
+              <textarea id="relDesc" rows="2" class="input-hud" placeholder="Short description of this release..."></textarea>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button id="relSubmitBtn" type="submit" class="btn-primary">Add Release Card</button>
+              <button id="relCancelEditBtn" type="button" class="btn-secondary hidden">Cancel Edit</button>
+            </div>
+          </form>
+          <div style="font-weight:700; font-size:0.88rem; color:#fff; margin-bottom:0.6rem;">Manage Releases</div>
+          <div id="mgrReleasesList"></div>
+        </div>
+
+        <!-- Tab 2: File Manager -->
+        <div id="tab-files" class="mgr-panel hidden">
+          <div class="storage-bar" style="margin-bottom:1rem;">
+            <span id="mgrStorageText">IndexedDB Storage: <strong>0 files</strong></span>
+            <button id="mgrQuickUploadBtn" type="button" class="btn-primary" style="padding:0.42rem 0.85rem; font-size:0.78rem;">+ Upload New Files</button>
+          </div>
+          <div id="mgrFilesList"></div>
+        </div>
+
+        <!-- Tab 3: Settings & Security -->
+        <div id="tab-settings" class="mgr-panel hidden">
+          <form id="settingsForm" class="glass" style="padding:1rem; border-radius:14px; margin-bottom:1rem;">
+            <div style="font-weight:700; font-size:0.9rem; color:var(--cyan); margin-bottom:0.75rem;">Studio Branding &amp; Hero Countdown</div>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="setStudioName">Studio Name</label>
+                <input id="setStudioName" type="text" class="input-hud" required />
+              </div>
+              <div class="field">
+                <label for="setYouTubeUrl">YouTube Channel URL</label>
+                <input id="setYouTubeUrl" type="url" class="input-hud" placeholder="https://www.youtube.com/" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label for="setTagline">Hero Tagline</label>
+              <textarea id="setTagline" rows="2" class="input-hud"></textarea>
+            </div>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="setSpotTitle">Hero Spotlight Title</label>
+                <input id="setSpotTitle" type="text" class="input-hud" />
+              </div>
+              <div class="field">
+                <label for="setSpotDate">Spotlight Countdown Date / Time</label>
+                <input id="setSpotDate" type="datetime-local" class="input-hud" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0.85rem;">
+              <label for="setSpotDesc">Spotlight Description</label>
+              <textarea id="setSpotDesc" rows="2" class="input-hud"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Save Studio Settings</button>
+          </form>
+
+          <form id="changePwForm" class="glass" style="padding:1rem; border-radius:14px; margin-bottom:1rem;">
+            <div style="font-weight:700; font-size:0.9rem; color:var(--cyan); margin-bottom:0.75rem;">Change Admin Password (SHA-256)</div>
+            <div class="form-grid cols-3">
+              <div class="field">
+                <label for="cpCurrent">Current Password</label>
+                <input id="cpCurrent" type="password" class="input-hud" required />
+              </div>
+              <div class="field">
+                <label for="cpNew">New Password (min 6 chars)</label>
+                <input id="cpNew" type="password" class="input-hud" minlength="6" required />
+              </div>
+              <div class="field">
+                <label for="cpConfirm">Confirm New Password</label>
+                <input id="cpConfirm" type="password" class="input-hud" minlength="6" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Update Password Hash</button>
+          </form>
+
+          <div class="glass" style="padding:1rem; border-radius:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <div style="font-weight:700; font-size:0.88rem; color:#fda4af;">Reset Demo Data</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">Restores starter releases and default studio settings (tap twice to confirm).</div>
+            </div>
+            <button id="resetDemoBtn" type="button" class="btn-danger">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <!-- Tab 4: Backup & Export -->
+        <div id="tab-export" class="mgr-panel hidden">
+          <div class="note-box">
+            <strong>Publishing Tip:</strong> Exporting <code>index.html</code> embeds all studio settings, release cards, and your updated SHA-256 password hash (never plaintext passwords). Large binary files stay in your browser storage, so upload them alongside <code>index.html</code> in your GitHub repository if sharing publicly.
+          </div>
+          <div style="display:grid; gap:0.75rem; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); margin-bottom:1rem;">
+            <button id="exportHtmlBtn" type="button" class="btn-primary" style="padding:0.9rem 1rem;">Download Updated index.html</button>
+            <button id="exportJsonBtn" type="button" class="btn-secondary" style="padding:0.9rem 1rem;">Export JSON Backup</button>
+          </div>
+          <div class="glass" style="padding:1rem; border-radius:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <div style="font-weight:700; font-size:0.88rem; color:#fff;">Import JSON Backup</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">Restore studio settings and release cards from a previously exported JSON file.</div>
+            </div>
+            <label class="btn-secondary" style="cursor:pointer;">
+              Choose JSON File
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <!-- =================================================================
+       APPLICATION SCRIPT (Pure Vanilla JS — Zero External Libraries)
+  ================================================================== -->
+  <script>
+    /*__CONFIG_START__*/
+    const EMBEDDED_PASSWORD_HASH = "";
+    /*__CONFIG_END__*/
+
+    /*__DATA_START__*/
+    const EMBEDDED_STATE = null;
+    /*__DATA_END__*/
+
+    /* =================================================================
+       1. PURE-JS SHA-256 HASH FUNCTION (No crypto.subtle needed)
+       Works offline on file:// (Android Chrome) and https:// (GitHub Pages)
+    ================================================================== */
+    function sha256(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      const lengthProperty = "length";
+      let i, j;
+      let result = "";
+      const words = [];
+      const asciiBitLength = ascii[lengthProperty] * 8;
+      let hash = (sha256.h = sha256.h || []);
+      const k = (sha256.k = sha256.k || []);
+      let primeCounter = k[lengthProperty];
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) {
+            isComposite[i] = candidate;
+          }
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while ((ascii[lengthProperty] % 64) - 56) ascii += "\x00";
+      for (i = 0; i < ascii[lengthProperty]; i++) {
+        j = ascii.charCodeAt(i);
+        if (j >> 8) return "";
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
+      words[words[lengthProperty]] = asciiBitLength;
+      for (j = 0; j < words[lengthProperty]; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 =
+            hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ (~e & hash[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) {
+          hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? 0 : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    /* =================================================================
+       2. INLINE SVG BANNER GENERATOR (Crisp HUD Graphics, Zero External URLs)
+    ================================================================== */
+    function makeHudBanner(title, subtitle, c1 = "#00e5ff", c2 = "#3b82f6") {
+      const safeT = escapeXml(String(title).slice(0, 28));
+      const safeS = escapeXml(String(subtitle).slice(0, 38));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 475" width="800" height="475">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#050a14"/>
+            <stop offset="55%" stop-color="#0c1d3a"/>
+            <stop offset="100%" stop-color="#040914"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="50%" cy="40%" r="48%">
+            <stop offset="0%" stop-color="${c1}" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="${c1}" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="475" fill="url(#bg)"/>
+        <rect width="800" height="475" fill="url(#glow)"/>
+        <g stroke="${c1}" stroke-opacity="0.14" stroke-width="1">
+          <path d="M0 118H800M0 237H800M0 356H800"/>
+          <path d="M200 0V475M400 0V475M600 0V475"/>
+        </g>
+        <circle cx="400" cy="196" r="88" fill="none" stroke="${c1}" stroke-opacity="0.52" stroke-width="3" stroke-dasharray="14 8"/>
+        <circle cx="400" cy="196" r="62" fill="none" stroke="${c2}" stroke-opacity="0.72" stroke-width="2"/>
+        <polygon points="400,152 438,174 438,218 400,240 362,218 362,174" fill="rgba(0,229,255,0.12)" stroke="${c1}" stroke-width="3"/>
+        <text x="400" y="206" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="26" font-weight="800">XI</text>
+        <text x="400" y="346" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="30" font-weight="800">${safeT}</text>
+        <text x="400" y="384" text-anchor="middle" fill="${c1}" font-family="ui-monospace,monospace" font-size="18" font-weight="600">${safeS}</text>
+        <text x="400" y="446" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="13" letter-spacing="3">HARSHIT OFFICIAL STUDIO</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function escapeXml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return "0 B";
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / 1048576).toFixed(2) + " MB";
+    }
+
+    function futureDateLocal(days = 21) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      d.setHours(18, 0, 0, 0);
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function getDefaultState() {
+      const launchDate = futureDateLocal(21);
+      return {
+        settings: {
+          studioName: "Harshit Official Studio",
+          tagline: "Command center for HARSH AI v11.0 (MARK XI), upcoming YouTube launches, sci-fi web game prototypes, and an interactive File Hub with full pinch-to-zoom preview.",
+          youtubeUrl: "https://www.youtube.com/",
+          spotlightId: "rel-harsh-ai",
+          spotTitle: "HARSH AI v11.0 Public Launch",
+          spotDesc: "Next-generation conversational HUD assistant with modular workflows, neon cyan interface, and offline-ready browser tools.",
+          spotDate: launchDate,
+          spotBadge: "UPCOMING"
+        },
+        releases: [
+          {
+            id: "rel-harsh-ai",
+            title: "HARSH AI v11.0 (MARK XI)",
+            category: "App/Tool",
+            status: "UPCOMING",
+            date: launchDate,
+            url: "https://www.youtube.com/",
+            tags: ["ai", "mark-xi", "hud"],
+            desc: "Flagship AI assistant release featuring a futuristic obsidian HUD, smart workspace tools, and fast offline-ready controls.",
+            banner: makeHudBanner("HARSH AI v11.0", "MARK XI • PUBLIC LAUNCH", "#00e5ff", "#3b82f6")
+          },
+          {
+            id: "rel-yt-shorts",
+            title: "YouTube Shorts & Official Trailers",
+            category: "YouTube",
+            status: "YOUTUBE",
+            date: futureDateLocal(7),
+            url: "https://www.youtube.com/",
+            tags: ["youtube", "shorts", "trailers"],
+            desc: "Official teaser drops, sci-fi story reels, feature breakdowns, and launch countdown shorts from Harshit Official Studio.",
+            banner: makeHudBanner("YOUTUBE DROPS", "SHORTS & OFFICIAL TRAILERS", "#f43f5e", "#3b82f6")
+          },
+          {
+            id: "rel-web-games",
+            title: "Sci-Fi Web Game Prototypes",
+            category: "Game",
+            status: "BETA",
+            date: futureDateLocal(14),
+            url: "",
+            tags: ["game", "webgl", "prototype"],
+            desc: "Playable browser-based sci-fi action prototypes built for smooth touch controls on Android Chrome and desktop keyboards.",
+            banner: makeHudBanner("SCI-FI GAMES", "WEB PROTOTYPES • BETA", "#f59e0b", "#00e5ff")
+          },
+          {
+            id: "rel-hud-assets",
+            title: "Creative Posters & HUD Assets",
+            category: "Poster/HUD",
+            status: "LIVE",
+            date: futureDateLocal(-2),
+            url: "",
+            tags: ["posters", "svg", "design"],
+            desc: "High-contrast neon cyan posters, sci-fi UI frames, and starter design packs ready to inspect with full pinch-to-zoom.",
+            banner: makeHudBanner("HUD ASSETS", "POSTERS & DESIGN PACKS", "#10b981", "#00e5ff")
+          }
+        ]
+      };
+    }
+
+    /* =================================================================
+       3. INDEXEDDB ("HarshitStudioDB") + LOCALSTORAGE FALLBACK
+    ================================================================== */
+    const DB_NAME = "HarshitStudioDB";
+    const DB_VERSION = 1;
+    const LS_STATE_KEY = "hos_en_state_v1";
+    const LS_HASH_KEY = "hos_en_hash_v1";
+    const LS_FILES_META_KEY = "hos_en_files_meta_v1";
+    const LS_ZOOM_KEY = "hos_en_zoom_v1";
+    const SS_ADMIN_KEY = "hos_en_admin_unlocked";
+
+    let idb = null;
+    let usingFallbackStorage = false;
+    let appState = getDefaultState();
+    let filesMeta = [];
+    let isAdmin = false;
+    let activeFilter = "All";
+    let searchQuery = "";
+    let pendingUploadFiles = [];
+
+    function openDatabase() {
+      return new Promise(resolve => {
+        if (!("indexedDB" in window)) {
+          usingFallbackStorage = true;
+          return resolve(null);
+        }
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta");
+            if (!db.objectStoreNames.contains("blobs")) db.createObjectStore("blobs");
+          };
+          req.onsuccess = e => resolve(e.target.result);
+          req.onerror = () => {
+            usingFallbackStorage = true;
+            resolve(null);
+          };
+        } catch {
+          usingFallbackStorage = true;
+          resolve(null);
+        }
+      });
+    }
+
+    function dbGet(store, key) {
+      if (!idb) return Promise.resolve(null);
+      return new Promise(resolve => {
+        try {
+          const tx = idb.transaction(store, "readonly");
+          const req = tx.objectStore(store).get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    function dbPut(store, key, value) {
+      if (!idb) return Promise.resolve(false);
+      return new Promise(resolve => {
+        try {
+          const tx = idb.transaction(store, "readwrite");
+          tx.objectStore(store).put(value, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
+
+    function dbDelete(store, key) {
+      if (!idb) return Promise.resolve(false);
+      return new Promise(resolve => {
+        try {
+          const tx = idb.transaction(store, "readwrite");
+          tx.objectStore(store).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
+
+    async function persistState() {
+      const ok = await dbPut("meta", "state", appState);
+      try { localStorage.setItem(LS_STATE_KEY, JSON.stringify(appState)); } catch {}
+      return ok;
+    }
+
+    async function persistFilesMeta() {
+      const ok = await dbPut("meta", "filesMeta", filesMeta);
+      try { localStorage.setItem(LS_FILES_META_KEY, JSON.stringify(filesMeta)); } catch {}
+      return ok;
+    }
+
+    async function loadAppState() {
+      const fromDb = await dbGet("meta", "state");
+      if (fromDb && fromDb.settings && Array.isArray(fromDb.releases)) return fromDb;
+      try {
+        const fromLs = localStorage.getItem(LS_STATE_KEY);
+        if (fromLs) {
+          const parsed = JSON.parse(fromLs);
+          if (parsed && parsed.settings && Array.isArray(parsed.releases)) return parsed;
+        }
+      } catch {}
+      if (EMBEDDED_STATE && EMBEDDED_STATE.settings && Array.isArray(EMBEDDED_STATE.releases)) {
+        return EMBEDDED_STATE;
+      }
+      return getDefaultState();
+    }
+
+    async function loadFilesMeta() {
+      const fromDb = await dbGet("meta", "filesMeta");
+      if (Array.isArray(fromDb)) return fromDb;
+      try {
+        const fromLs = localStorage.getItem(LS_FILES_META_KEY);
+        if (fromLs) {
+          const parsed = JSON.parse(fromLs);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch {}
+      return [];
+    }
+
+    // Default password hash is computed from "HARSHAI2026" on first run only
+    const DEFAULT_INITIAL_HASH = sha256("HARSHAI2026");
+
+    async function getStoredPasswordHash() {
+      const fromDb = await dbGet("meta", "pwHash");
+      if (fromDb && fromDb.length === 64) return fromDb;
+      try {
+        const fromLs = localStorage.getItem(LS_HASH_KEY);
+        if (fromLs && fromLs.length === 64) return fromLs;
+      } catch {}
+      if (EMBEDDED_PASSWORD_HASH && EMBEDDED_PASSWORD_HASH.length === 64) {
+        return EMBEDDED_PASSWORD_HASH;
+      }
+      return DEFAULT_INITIAL_HASH;
+    }
+
+    async function setStoredPasswordHash(hash) {
+      await dbPut("meta", "pwHash", hash);
+      try { localStorage.setItem(LS_HASH_KEY, hash); } catch {}
+    }
+
+    /* =================================================================
+       4. TOAST NOTIFICATIONS (100% English)
+    ================================================================== */
+    function showToast(message, type = "info") {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(-6px)";
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    /* =================================================================
+       5. FULL PAGE ZOOM CONTROLS (60% - 200%, Persisted)
+    ================================================================== */
+    let pageZoom = 100;
+    try {
+      const savedZoom = parseInt(localStorage.getItem(LS_ZOOM_KEY), 10);
+      if (!isNaN(savedZoom) && savedZoom >= 60 && savedZoom <= 200) pageZoom = savedZoom;
+    } catch {}
+
+    function applyPageZoom(nextPct, announce = true) {
+      pageZoom = Math.max(60, Math.min(200, Math.round(nextPct)));
+      const root = document.getElementById("pageZoomRoot");
+      if ("zoom" in document.documentElement.style) {
+        root.style.zoom = (pageZoom / 100).toString();
+        root.style.transform = "";
+        root.style.width = "";
+      } else {
+        const scale = pageZoom / 100;
+        root.style.transform = `scale(${scale})`;
+        root.style.width = `${100 / scale}%`;
+      }
+      document.getElementById("pageZoomPctBtn").textContent = `${pageZoom}%`;
+      try { localStorage.setItem(LS_ZOOM_KEY, String(pageZoom)); } catch {}
+      if (announce) showToast(`Page zoom set to ${pageZoom}%`, "info");
+    }
+
+    document.getElementById("pageZoomInBtn").addEventListener("click", () => applyPageZoom(pageZoom + 10));
+    document.getElementById("pageZoomOutBtn").addEventListener("click", () => applyPageZoom(pageZoom - 10));
+    document.getElementById("pageZoomPctBtn").addEventListener("click", () => applyPageZoom(100));
+    document.getElementById("pageZoomResetBtn").addEventListener("click", () => applyPageZoom(100));
+    document.getElementById("zoomDockToggleBtn").addEventListener("click", () => {
+      document.getElementById("zoomDockPanel").classList.toggle("hidden");
+    });
+
+    document.addEventListener("keydown", e => {
+      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      if (["input", "textarea", "select"].includes(tag)) return;
+      if ((e.ctrlKey || e.metaKey) && (e.key === "+" || e.key === "=")) {
+        e.preventDefault();
+        applyPageZoom(pageZoom + 10);
+      } else if ((e.ctrlKey || e.metaKey) && e.key === "-") {
+        e.preventDefault();
+        applyPageZoom(pageZoom - 10);
+      } else if ((e.ctrlKey || e.metaKey) && e.key === "0") {
+        e.preventDefault();
+        applyPageZoom(100);
+      } else if (e.key === "Escape") {
+        closeLightbox();
+        closeDetailsModal();
+        closeAuthModal();
+        closeManagerModal();
+      }
+    });
+
+    /* =================================================================
+       6. INTERACTIVE LIGHTBOX ZOOM VIEWER
+    ================================================================== */
+    let lbScale = 1, lbX = 0, lbY = 0;
+    let lbDragging = false, lbStartX = 0, lbStartY = 0;
+    let lbPinchDist = 0, lbPinchStartScale = 1;
+    let lbLastTapTime = 0;
+    let lbCodeFontSize = 13;
+    let lbCurrentBlobUrl = null;
+    let lbActiveFile = null;
+    let lbActiveCodeText = "";
+    let lbHtmlShowingSource = false;
+    let lbHtmlContent = "";
+
+    function updateLbTransform(noAnim = false) {
+      const target = document.getElementById("lbTarget");
+      target.classList.toggle("no-anim", noAnim);
+      target.style.transform = `translate3d(${lbX}px, ${lbY}px, 0) scale(${lbScale})`;
+      document.getElementById("lbZoomPct").textContent = `${Math.round(lbScale * 100)}%`;
+    }
+
+    function setLbScale(next) {
+      lbScale = Math.max(0.5, Math.min(4.0, next));
+      if (lbScale <= 1.02) { lbX = 0; lbY = 0; }
+      updateLbTransform();
+    }
+
+    function resetLbControls() {
+      document.getElementById("lbImgControls").classList.add("hidden");
+      document.getElementById("lbCodeControls").classList.add("hidden");
+      document.getElementById("lbHtmlToggleBtn").classList.add("hidden");
+      document.getElementById("lbNewTabBtn").classList.add("hidden");
+    }
+
+    async function openFileLightbox(fileId) {
+      const meta = filesMeta.find(f => f.id === fileId);
+      if (!meta) return;
+      lbActiveFile = meta;
+      lbScale = 1; lbX = 0; lbY = 0; lbCodeFontSize = 13;
+      lbActiveCodeText = ""; lbHtmlContent = ""; lbHtmlShowingSource = false;
+      if (lbCurrentBlobUrl) { URL.revokeObjectURL(lbCurrentBlobUrl); lbCurrentBlobUrl = null; }
+
+      resetLbControls();
+      document.getElementById("lbTitle").textContent = meta.title || meta.fileName;
+      document.getElementById("lbSub").textContent = `${meta.category} • ${meta.fileName} • ${formatBytes(meta.size)}`;
+      const target = document.getElementById("lbTarget");
+      const footer = document.getElementById("lbFooter");
+      target.innerHTML = "";
+
+      let blob = await dbGet("blobs", meta.id);
+      if (!blob && meta.dataUrl) {
+        try {
+          const resp = await fetch(meta.dataUrl);
+          blob = await resp.blob();
+        } catch {}
+      }
+
+      const mime = (meta.mime || (blob ? blob.type : "") || "").toLowerCase();
+      const name = (meta.fileName || "").toLowerCase();
+
+      if (mime.startsWith("image/") || /\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(name)) {
+        const src = blob ? (lbCurrentBlobUrl = URL.createObjectURL(blob)) : meta.dataUrl;
+        document.getElementById("lbImgControls").classList.remove("hidden");
+        footer.textContent = "Pinch to zoom • Double-tap to toggle 1x / 2.2x • Scroll wheel zoom • Drag to pan";
+        target.innerHTML = `<img src="${src}" alt="${escapeHtml(meta.title)}" draggable="false" style="max-width:92vw; max-height:76vh; border-radius:14px; border:1px solid rgba(0,229,255,0.38); object-fit:contain;" />`;
+      } else if (mime.startsWith("video/") || /\.(mp4|webm|ogg|mov)$/i.test(name)) {
+        const src = blob ? (lbCurrentBlobUrl = URL.createObjectURL(blob)) : meta.dataUrl;
+        footer.textContent = "Native HTML5 Video Player";
+        target.innerHTML = `<video src="${src}" controls playsinline style="max-width:92vw; max-height:76vh; border-radius:14px; border:1px solid rgba(0,229,255,0.38);"></video>`;
+      } else if (mime.startsWith("audio/") || /\.(mp3|wav|m4a|flac|aac)$/i.test(name)) {
+        const src = blob ? (lbCurrentBlobUrl = URL.createObjectURL(blob)) : meta.dataUrl;
+        footer.textContent = "Native HTML5 Audio Player";
+        target.innerHTML = `<div class="glass" style="padding:2rem; border-radius:18px; text-align:center; min-width:300px;"><div style="font-size:2.5rem; margin-bottom:0.75rem;">🎵</div><div style="font-weight:700; color:#fff; margin-bottom:1rem;">${escapeHtml(meta.title)}</div><audio src="${src}" controls style="width:100%;"></audio></div>`;
+      } else if (mime === "application/pdf" || /\.pdf$/i.test(name)) {
+        const src = blob ? (lbCurrentBlobUrl = URL.createObjectURL(blob)) : meta.dataUrl;
+        const newTabBtn = document.getElementById("lbNewTabBtn");
+        newTabBtn.href = src;
+        newTabBtn.classList.remove("hidden");
+        footer.textContent = "PDF Preview — Use Open in New Tab if your browser restricts embedded PDFs.";
+        target.innerHTML = `<iframe src="${src}" style="width:92vw; max-width:960px; height:76vh; border:1px solid rgba(0,229,255,0.4); border-radius:14px; background:#fff;"></iframe>`;
+      } else if (/\.html?$/i.test(name) || mime === "text/html") {
+        lbHtmlContent = blob ? await blob.text() : "<!-- No HTML content available -->";
+        lbActiveCodeText = lbHtmlContent;
+        document.getElementById("lbHtmlToggleBtn").classList.remove("hidden");
+        document.getElementById("lbHtmlToggleBtn").textContent = "View Source";
+        document.getElementById("lbCodeControls").classList.remove("hidden");
+        footer.textContent = "Sandboxed HTML Live Preview — Switch to Source Code to inspect and copy.";
+        renderLbHtmlView();
+      } else if (mime.startsWith("text/") || /\.(js|py|css|json|txt|md|xml|csv|ts|jsx|tsx|java|cpp|c|sh|yml|yaml)$/i.test(name)) {
+        lbActiveCodeText = blob ? await blob.text() : "No previewable text content.";
+        document.getElementById("lbCodeControls").classList.remove("hidden");
+        footer.textContent = "Code & Text Viewer — Use A− / A+ to resize text or Copy Code.";
+        target.innerHTML = `<pre id="lbCodePre" style="font-family:var(--font-mono); font-size:${lbCodeFontSize}px; width:92vw; max-width:960px; max-height:76vh; overflow:auto; padding:1.25rem; border-radius:14px; background:#071226; border:1px solid rgba(0,229,255,0.35); color:#d8f5ff; white-space:pre-wrap; word-break:break-word; line-height:1.55;">${escapeHtml(lbActiveCodeText)}</pre>`;
+      } else {
+        footer.textContent = "Binary file — Click Download to open with your device apps.";
+        target.innerHTML = `<div class="glass" style="padding:2rem; border-radius:18px; text-align:center;"><div style="font-size:2.6rem; margin-bottom:0.65rem;">📦</div><div style="font-weight:700; color:#fff; margin-bottom:0.35rem;">${escapeHtml(meta.fileName)}</div><div style="font-size:0.84rem; color:var(--text-muted);">${formatBytes(meta.size)}</div></div>`;
+      }
+
+      updateLbTransform(true);
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function openBannerLightbox(title, subtitle, imgSrc) {
+      lbActiveFile = null;
+      lbScale = 1; lbX = 0; lbY = 0;
+      resetLbControls();
+      document.getElementById("lbTitle").textContent = title;
+      document.getElementById("lbSub").textContent = subtitle;
+      document.getElementById("lbImgControls").classList.remove("hidden");
+      document.getElementById("lbFooter").textContent = "Pinch to zoom • Double-tap to toggle 1x / 2.2x • Scroll wheel zoom • Drag to pan";
+      document.getElementById("lbTarget").innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(title)}" draggable="false" style="max-width:92vw; max-height:76vh; border-radius:14px; border:1px solid rgba(0,229,255,0.42); object-fit:contain;" />`;
+      updateLbTransform(true);
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function renderLbHtmlView() {
+      const target = document.getElementById("lbTarget");
+      const btn = document.getElementById("lbHtmlToggleBtn");
+      if (lbHtmlShowingSource) {
+        btn.textContent = "Live Preview";
+        target.innerHTML = `<pre id="lbCodePre" style="font-family:var(--font-mono); font-size:${lbCodeFontSize}px; width:92vw; max-width:960px; max-height:76vh; overflow:auto; padding:1.25rem; border-radius:14px; background:#071226; border:1px solid rgba(0,229,255,0.35); color:#d8f5ff; white-space:pre-wrap; word-break:break-word;">${escapeHtml(lbHtmlContent)}</pre>`;
+      } else {
+        btn.textContent = "View Source";
+        target.innerHTML = `<iframe sandbox="allow-scripts" srcdoc="${escapeHtml(lbHtmlContent)}" style="width:92vw; max-width:960px; height:76vh; border:1px solid rgba(0,229,255,0.4); border-radius:14px; background:#fff;"></iframe>`;
+      }
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.getElementById("lbTarget").innerHTML = "";
+      if (lbCurrentBlobUrl) { URL.revokeObjectURL(lbCurrentBlobUrl); lbCurrentBlobUrl = null; }
+      lbActiveFile = null;
+    }
+
+    document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
+    document.getElementById("lbZoomInBtn").addEventListener("click", () => setLbScale(lbScale + 0.3));
+    document.getElementById("lbZoomOutBtn").addEventListener("click", () => setLbScale(lbScale - 0.3));
+    document.getElementById("lbZoomResetBtn").addEventListener("click", () => { lbScale = 1; lbX = 0; lbY = 0; updateLbTransform(); });
+    document.getElementById("lbHtmlToggleBtn").addEventListener("click", () => { lbHtmlShowingSource = !lbHtmlShowingSource; renderLbHtmlView(); });
+    document.getElementById("lbFontIncBtn").addEventListener("click", () => {
+      lbCodeFontSize = Math.min(28, lbCodeFontSize + 2);
+      const pre = document.getElementById("lbCodePre");
+      if (pre) pre.style.fontSize = `${lbCodeFontSize}px`;
+    });
+    document.getElementById("lbFontDecBtn").addEventListener("click", () => {
+      lbCodeFontSize = Math.max(9, lbCodeFontSize - 2);
+      const pre = document.getElementById("lbCodePre");
+      if (pre) pre.style.fontSize = `${lbCodeFontSize}px`;
+    });
+    document.getElementById("lbCopyCodeBtn").addEventListener("click", () => copyText(lbActiveCodeText, "Code copied to clipboard"));
+    document.getElementById("lbDownloadBtn").addEventListener("click", () => {
+      if (lbActiveFile) downloadFile(lbActiveFile.id);
+      else showToast("This preview is a generated HUD banner.", "info");
+    });
+
+    // Touch pinch, double-tap, wheel zoom & drag-to-pan
+    const lbStage = document.getElementById("lbStage");
+    lbStage.addEventListener("wheel", e => {
+      if (document.getElementById("lbImgControls").classList.contains("hidden")) return;
+      e.preventDefault();
+      setLbScale(lbScale + (e.deltaY < 0 ? 0.2 : -0.2));
+    }, { passive: false });
+
+    lbStage.addEventListener("dblclick", () => {
+      if (document.getElementById("lbImgControls").classList.contains("hidden")) return;
+      if (lbScale > 1.2) { lbScale = 1; lbX = 0; lbY = 0; }
+      else { lbScale = 2.2; }
+      updateLbTransform();
+    });
+
+    lbStage.addEventListener("mousedown", e => {
+      if (lbScale <= 1.02) return;
+      lbDragging = true;
+      lbStage.classList.add("dragging");
+      lbStartX = e.clientX - lbX;
+      lbStartY = e.clientY - lbY;
+    });
+    window.addEventListener("mousemove", e => {
+      if (!lbDragging) return;
+      lbX = e.clientX - lbStartX;
+      lbY = e.clientY - lbStartY;
+      updateLbTransform(true);
+    });
+    window.addEventListener("mouseup", () => {
+      lbDragging = false;
+      lbStage.classList.remove("dragging");
+    });
+
+    lbStage.addEventListener("touchstart", e => {
+      if (document.getElementById("lbImgControls").classList.contains("hidden")) return;
+      if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        lbPinchDist = Math.hypot(dx, dy);
+        lbPinchStartScale = lbScale;
+      } else if (e.touches.length === 1) {
+        const now = Date.now();
+        if (now - lbLastTapTime < 280) {
+          lbScale = lbScale > 1.2 ? 1 : 2.2;
+          if (lbScale === 1) { lbX = 0; lbY = 0; }
+          updateLbTransform();
+        }
+        lbLastTapTime = now;
+        if (lbScale > 1.02) {
+          lbDragging = true;
+          lbStartX = e.touches[0].clientX - lbX;
+          lbStartY = e.touches[0].clientY - lbY;
+        }
+      }
+    }, { passive: true });
+
+    lbStage.addEventListener("touchmove", e => {
+      if (document.getElementById("lbImgControls").classList.contains("hidden")) return;
+      if (e.touches.length === 2 && lbPinchDist > 0) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        lbScale = Math.max(0.5, Math.min(4.0, lbPinchStartScale * (dist / lbPinchDist)));
+        updateLbTransform(true);
+      } else if (e.touches.length === 1 && lbDragging) {
+        e.preventDefault();
+        lbX = e.touches[0].clientX - lbStartX;
+        lbY = e.touches[0].clientY - lbStartY;
+        updateLbTransform(true);
+      }
+    }, { passive: false });
+
+    lbStage.addEventListener("touchend", () => {
+      lbDragging = false;
+      lbPinchDist = 0;
+    });
+
+    /* =================================================================
+       7. CLIPBOARD HELPER (Safe for iFrames & Android Chrome)
+    ================================================================== */
+    function copyText(text, successMsg = "Copied to clipboard") {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg, "success");
+      } catch {
+        showToast("Unable to copy text automatically.", "warn");
+      }
+    }
+
+    /* =================================================================
+       8. RENDERING ENGINE
+    ================================================================== */
+    function getStatusBadgeClass(status) {
+      const s = String(status || "").toUpperCase();
+      if (s === "LIVE") return "badge-live";
+      if (s === "BETA") return "badge-beta";
+      if (s === "YOUTUBE") return "badge-youtube";
+      return "badge-upcoming";
+    }
+
+    function renderBrandingAndSpotlight() {
+      const s = appState.settings;
+      const parts = (s.studioName || "Harshit Official Studio").split(" ");
+      const last = parts.pop();
+      document.getElementById("headerStudioName").innerHTML = `${escapeHtml(parts.join(" "))} <span>${escapeHtml(last)}</span>`;
+      document.getElementById("heroTitle").innerHTML = `${escapeHtml(parts.join(" "))} <span class="accent">${escapeHtml(last)}</span>`;
+      document.getElementById("heroTagline").textContent = s.tagline || "";
+      document.getElementById("heroYouTubeBtn").href = s.youtubeUrl || "https://www.youtube.com/";
+      document.getElementById("footerYouTubeLink").href = s.youtubeUrl || "https://www.youtube.com/";
+
+      document.getElementById("spotTitle").textContent = s.spotTitle || "HARSH AI v11.0 Public Launch";
+      document.getElementById("spotDesc").textContent = s.spotDesc || "";
+      const spotBadge = document.getElementById("spotBadge");
+      spotBadge.textContent = s.spotBadge || "UPCOMING";
+      spotBadge.className = `badge ${getStatusBadgeClass(s.spotBadge)}`;
+      document.getElementById("spotDateText").textContent = s.spotDate ? s.spotDate.replace("T", " ") : "TBA";
+    }
+
+    function renderModeUI() {
+      const pill = document.getElementById("headerModePill");
+      const adminBtn = document.getElementById("headerAdminBtn");
+      const heroModeText = document.getElementById("heroModeText");
+      if (isAdmin) {
+        pill.textContent = "Admin Mode";
+        pill.classList.add("admin-active");
+        adminBtn.textContent = "Admin Manager";
+        heroModeText.textContent = "Admin Mode Unlocked • Full Edit Access";
+      } else {
+        pill.textContent = "Visitor Mode";
+        pill.classList.remove("admin-active");
+        adminBtn.textContent = "Unlock Admin";
+        heroModeText.textContent = "Public Visitor View • Read-Only Showcase";
+      }
+      document.getElementById("lockedUploadGate").classList.toggle("hidden", isAdmin);
+      document.getElementById("unlockedUploadPanel").classList.toggle("hidden", !isAdmin);
+      document.getElementById("spotManageBtn").classList.toggle("hidden", !isAdmin);
+    }
+
+    function renderReleases() {
+      const grid = document.getElementById("releasesGrid");
+      const q = searchQuery.toLowerCase();
+      const showSection = activeFilter !== "Files" && activeFilter !== "Guides";
+      document.getElementById("releases-section").classList.toggle("hidden", !showSection);
+      if (!showSection) return;
+
+      const list = appState.releases.filter(r => {
+        const matchTab =
+          activeFilter === "All" ||
+          (activeFilter === "Upcoming" && String(r.status).toUpperCase() === "UPCOMING") ||
+          (activeFilter === "YouTube" && (r.category === "YouTube" || String(r.status).toUpperCase() === "YOUTUBE"));
+        const text = `${r.title} ${r.desc} ${r.category} ${(r.tags || []).join(" ")}`.toLowerCase();
+        return matchTab && (!q || text.includes(q));
+      });
+
+      document.getElementById("releasesCountBadge").textContent = `${list.length} Release${list.length === 1 ? "" : "s"}`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="glass empty-state">No releases match your current search or filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(r => {
+        const banner = r.banner || makeHudBanner(r.title, r.category);
+        const dateLabel = r.date ? r.date.replace("T", " ") : "Date TBA";
+        return `
+          <article class="glass glass-interactive item-card">
+            <div class="card-banner" data-banner-id="${escapeHtml(r.id)}">
+              <img src="${banner}" alt="${escapeHtml(r.title)}" />
+              <div class="card-banner-overlay"></div>
+              <span class="badge ${getStatusBadgeClass(r.status)} banner-top-left">${escapeHtml(r.status)}</span>
+              <span class="badge badge-cat banner-top-right">${escapeHtml(r.category)}</span>
+              <span class="banner-bottom-right">Zoom Poster</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${escapeHtml(r.title)}</h3>
+              <p class="card-desc">${escapeHtml(r.desc || "")}</p>
+              <div class="card-meta">Target: ${escapeHtml(dateLabel)}${(r.tags && r.tags.length) ? " • #" + r.tags.map(escapeHtml).join(" #") : ""}</div>
+              <div class="card-actions">
+                <button type="button" class="btn-secondary" data-details-id="${escapeHtml(r.id)}" style="flex:1;">Details</button>
+                ${r.url ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener" class="btn-primary" style="flex:1;">${r.category === "YouTube" ? "Watch" : "Preview"}</a>` : `<button type="button" class="btn-primary" data-banner-id="${escapeHtml(r.id)}" style="flex:1;">Preview</button>`}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-banner-id]").forEach(el => {
+        el.addEventListener("click", () => {
+          const r = appState.releases.find(x => x.id === el.dataset.bannerId);
+          if (r) openBannerLightbox(r.title, `${r.category} • ${r.status}`, r.banner || makeHudBanner(r.title, r.category));
+        });
+      });
+      grid.querySelectorAll("[data-details-id]").forEach(el => {
+        el.addEventListener("click", () => openReleaseDetails(el.dataset.detailsId));
+      });
+    }
+
+    function renderFiles() {
+      const grid = document.getElementById("filesGrid");
+      const showSection = activeFilter === "All" || activeFilter === "Files" || activeFilter === "Guides";
+      document.getElementById("file-hub-section").classList.toggle("hidden", !showSection);
+      if (!showSection) return;
+
+      const q = searchQuery.toLowerCase();
+      const list = filesMeta.filter(f => {
+        if (!q) return true;
+        return `${f.title} ${f.fileName} ${f.category} ${f.tags || ""} ${f.notes || ""}`.toLowerCase().includes(q);
+      });
+
+      document.getElementById("filesCountBadge").textContent = `${list.length} File${list.length === 1 ? "" : "s"}`;
+      updateStorageReadout();
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="glass empty-state">No uploaded files yet. Unlock Admin Mode and tap the upload zone above to add your files.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(f => {
+        const previewBanner = (f.mime || "").startsWith("image/") && f.thumb
+          ? f.thumb
+          : makeHudBanner(f.title || f.fileName, `${f.category} • ${formatBytes(f.size)}`, "#3b82f6", "#00e5ff");
+        return `
+          <article class="glass glass-interactive item-card">
+            <div class="card-banner" data-preview-file="${escapeHtml(f.id)}">
+              <img src="${previewBanner}" alt="${escapeHtml(f.title || f.fileName)}" />
+              <div class="card-banner-overlay"></div>
+              <span class="badge badge-cat banner-top-left">${escapeHtml(f.category)}</span>
+              <span class="banner-bottom-right">Zoom / Preview</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${escapeHtml(f.title || f.fileName)}</h3>
+              <p class="card-desc">${escapeHtml(f.notes || "Stored locally in Harshit Official Studio File Hub.")}</p>
+              <div class="card-meta">${escapeHtml(f.fileName)} • ${formatBytes(f.size)}${f.tags ? " • " + escapeHtml(f.tags) : ""}</div>
+              <div class="card-actions">
+                <button type="button" class="btn-primary" data-preview-file="${escapeHtml(f.id)}" style="flex:1;">Zoom / Preview</button>
+                <button type="button" class="btn-secondary" data-download-file="${escapeHtml(f.id)}">Download</button>
+                <button type="button" class="btn-secondary" data-copy-file="${escapeHtml(f.id)}">Copy Info</button>
+                ${isAdmin ? `<button type="button" class="btn-danger" data-delete-file="${escapeHtml(f.id)}">Delete</button>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-preview-file]").forEach(el => {
+        el.addEventListener("click", () => openFileLightbox(el.dataset.previewFile));
+      });
+      grid.querySelectorAll("[data-download-file]").forEach(el => {
+        el.addEventListener("click", () => downloadFile(el.dataset.downloadFile));
+      });
+      grid.querySelectorAll("[data-copy-file]").forEach(el => {
+        el.addEventListener("click", () => {
+          const f = filesMeta.find(x => x.id === el.dataset.copyFile);
+          if (f) copyText(`${f.title} (${f.fileName}) — ${f.category}, ${formatBytes(f.size)} | Harshit Official Studio`, "File info copied");
+        });
+      });
+      grid.querySelectorAll("[data-delete-file]").forEach(el => {
+        el.addEventListener("click", () => deleteFile(el.dataset.deleteFile));
+      });
+    }
+
+    function updateStorageReadout() {
+      const totalBytes = filesMeta.reduce((acc, f) => acc + (f.size || 0), 0);
+      const engine = usingFallbackStorage ? "localStorage Fallback" : "IndexedDB (HarshitStudioDB)";
+      document.getElementById("storageEngineText").innerHTML = `Storage Engine: <strong>${engine}</strong>`;
+      document.getElementById("storageStatsText").innerHTML = `Files: <strong>${filesMeta.length}</strong> | Used: <strong>${(totalBytes / 1048576).toFixed(2)} MB</strong>`;
+      const mgrEl = document.getElementById("mgrStorageText");
+      if (mgrEl) mgrEl.innerHTML = `${engine}: <strong>${filesMeta.length} file${filesMeta.length === 1 ? "" : "s"} (${(totalBytes / 1048576).toFixed(2)} MB)</strong>`;
+    }
+
+    function renderManagerLists() {
+      // Releases list
+      const rBox = document.getElementById("mgrReleasesList");
+      rBox.innerHTML = appState.releases.map(r => {
+        const isFeatured = appState.settings.spotlightId === r.id;
+        return `
+          <div class="list-row">
+            <div class="list-row-info">
+              <div class="list-row-title">${escapeHtml(r.title)} ${isFeatured ? `<span class="badge badge-upcoming" style="margin-left:0.35rem;">Featured</span>` : ""}</div>
+              <div class="list-row-meta">${escapeHtml(r.category)} • ${escapeHtml(r.status)} • ${escapeHtml((r.date || "").replace("T", " "))}</div>
+            </div>
+            <div class="list-row-actions">
+              <button type="button" class="btn-secondary" style="padding:0.38rem 0.65rem; font-size:0.74rem;" data-pin-rel="${escapeHtml(r.id)}">Pin to Hero</button>
+              <button type="button" class="btn-secondary" style="padding:0.38rem 0.65rem; font-size:0.74rem;" data-edit-rel="${escapeHtml(r.id)}">Edit</button>
+              <button type="button" class="btn-danger" style="padding:0.38rem 0.65rem; font-size:0.74rem;" data-del-rel="${escapeHtml(r.id)}">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("") || `<div class="empty-state">No releases added yet.</div>`;
+
+      rBox.querySelectorAll("[data-pin-rel]").forEach(b => b.addEventListener("click", async () => {
+        const r = appState.releases.find(x => x.id === b.dataset.pinRel);
+        if (!r) return;
+        appState.settings.spotlightId = r.id;
+        appState.settings.spotTitle = r.title;
+        appState.settings.spotDesc = r.desc;
+        appState.settings.spotDate = r.date || futureDateLocal(14);
+        appState.settings.spotBadge = r.status;
+        await persistState();
+        renderAll();
+        showToast(`Pinned "${r.title}" to Hero Spotlight`, "success");
+      }));
+      rBox.querySelectorAll("[data-edit-rel]").forEach(b => b.addEventListener("click", () => {
+        const r = appState.releases.find(x => x.id === b.dataset.editRel);
+        if (!r) return;
+        document.getElementById("relEditId").value = r.id;
+        document.getElementById("relTitle").value = r.title;
+        document.getElementById("relCategory").value = r.category;
+        document.getElementById("relStatus").value = r.status;
+        document.getElementById("relDate").value = r.date || "";
+        document.getElementById("relUrl").value = r.url || "";
+        document.getElementById("relTags").value = (r.tags || []).join(", ");
+        document.getElementById("relDesc").value = r.desc || "";
+        document.getElementById("relSubmitBtn").textContent = "Update Release Card";
+        document.getElementById("relCancelEditBtn").classList.remove("hidden");
+      }));
+      rBox.querySelectorAll("[data-del-rel]").forEach(b => b.addEventListener("click", async () => {
+        appState.releases = appState.releases.filter(x => x.id !== b.dataset.delRel);
+        await persistState();
+        renderAll();
+        showToast("Release card deleted", "info");
+      }));
+
+      // Files list
+      const fBox = document.getElementById("mgrFilesList");
+      fBox.innerHTML = filesMeta.map(f => `
+        <div class="list-row">
+          <div class="list-row-info">
+            <div class="list-row-title">${escapeHtml(f.title || f.fileName)}</div>
+            <div class="list-row-meta">${escapeHtml(f.fileName)} • ${escapeHtml(f.category)} • ${formatBytes(f.size)}</div>
+          </div>
+          <div class="list-row-actions">
+            <button type="button" class="btn-secondary" style="padding:0.38rem 0.65rem; font-size:0.74rem;" data-mgr-prev="${escapeHtml(f.id)}">Zoom</button>
+            <button type="button" class="btn-secondary" style="padding:0.38rem 0.65rem; font-size:0.74rem;" data-mgr-ren="${escapeHtml(f.id)}">Rename</button>
+            <button type="button" class="btn-secondary" style="padding:0.38rem 0.65rem; font-size:0.74rem;" data-mgr-dl="${escapeHtml(f.id)}">Download</button>
+            <button type="button" class="btn-danger" style="padding:0.38rem 0.65rem; font-size:0.74rem;" data-mgr-del="${escapeHtml(f.id)}">Delete</button>
+          </div>
+        </div>
+      `).join("") || `<div class="empty-state">No files stored in the Hub yet.</div>`;
+
+      fBox.querySelectorAll("[data-mgr-prev]").forEach(b => b.addEventListener("click", () => openFileLightbox(b.dataset.mgrPrev)));
+      fBox.querySelectorAll("[data-mgr-dl]").forEach(b => b.addEventListener("click", () => downloadFile(b.dataset.mgrDl)));
+      fBox.querySelectorAll("[data-mgr-del]").forEach(b => b.addEventListener("click", () => deleteFile(b.dataset.mgrDel)));
+      fBox.querySelectorAll("[data-mgr-ren]").forEach(b => b.addEventListener("click", () => {
+        const f = filesMeta.find(x => x.id === b.dataset.mgrRen);
+        if (!f) return;
+        const row = b.closest(".list-row");
+        row.innerHTML = `
+          <input type="text" class="input-hud" style="flex:1; min-width:160px; padding:0.42rem 0.65rem;" value="${escapeHtml(f.title)}" id="renInput-${escapeHtml(f.id)}" />
+          <input type="text" class="input-hud" style="width:130px; padding:0.42rem 0.65rem;" value="${escapeHtml(f.tags || "")}" placeholder="tags" id="renTags-${escapeHtml(f.id)}" />
+          <button type="button" class="btn-primary" style="padding:0.42rem 0.7rem; font-size:0.74rem;" id="renSave-${escapeHtml(f.id)}">Save</button>
+          <button type="button" class="btn-secondary" style="padding:0.42rem 0.7rem; font-size:0.74rem;" id="renCancel-${escapeHtml(f.id)}">Cancel</button>
+        `;
+        document.getElementById(`renSave-${f.id}`).addEventListener("click", async () => {
+          f.title = document.getElementById(`renInput-${f.id}`).value.trim() || f.fileName;
+          f.tags = document.getElementById(`renTags-${f.id}`).value.trim();
+          await persistFilesMeta();
+          renderAll();
+          showToast("File updated", "success");
+        });
+        document.getElementById(`renCancel-${f.id}`).addEventListener("click", renderManagerLists);
+      }));
+    }
+
+    function updateCountdown() {
+      const target = appState.settings.spotDate ? new Date(appState.settings.spotDate).getTime() : 0;
+      const diff = target - Date.now();
+      if (!target || diff <= 0) {
+        document.getElementById("cdDays").textContent = "00";
+        document.getElementById("cdHours").textContent = "00";
+        document.getElementById("cdMins").textContent = "00";
+        document.getElementById("cdSecs").textContent = "00";
+        return;
+      }
+      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    }
+
+    function renderAll() {
+      renderBrandingAndSpotlight();
+      renderModeUI();
+      renderReleases();
+      renderFiles();
+      renderManagerLists();
+      updateCountdown();
+    }
+
+    /* =================================================================
+       9. FILE OPERATIONS (Upload, Download, Delete)
+    ================================================================== */
+    async function downloadFile(fileId) {
+      const meta = filesMeta.find(f => f.id === fileId);
+      if (!meta) return;
+      let blob = await dbGet("blobs", meta.id);
+      const a = document.createElement("a");
+      if (blob) {
+        a.href = URL.createObjectURL(blob);
+      } else if (meta.dataUrl) {
+        a.href = meta.dataUrl;
+      } else {
+        return showToast("File binary could not be located in browser storage.", "error");
+      }
+      a.download = meta.fileName || "download";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Downloading ${meta.fileName}`, "success");
+    }
+
+    async function deleteFile(fileId) {
+      if (!isAdmin) return showToast("Unlock Admin Mode to delete files.", "warn");
+      filesMeta = filesMeta.filter(f => f.id !== fileId);
+      await dbDelete("blobs", fileId);
+      await persistFilesMeta();
+      renderAll();
+      showToast("File removed from Hub", "info");
+    }
+
+    function setPendingFiles(list) {
+      pendingUploadFiles = Array.from(list || []);
+      const badge = document.getElementById("selectedFilesBadge");
+      const clearBtn = document.getElementById("clearSelectedFilesBtn");
+      if (pendingUploadFiles.length) {
+        badge.classList.remove("hidden");
+        clearBtn.classList.remove("hidden");
+        badge.textContent = `${pendingUploadFiles.length} file(s) ready: ${pendingUploadFiles.map(f => f.name).join(", ")}`;
+        if (!document.getElementById("ufTitle").value.trim() && pendingUploadFiles.length === 1) {
+          document.getElementById("ufTitle").value = pendingUploadFiles[0].name.replace(/\.[^/.]+$/, "");
+        }
+      } else {
+        badge.classList.add("hidden");
+        clearBtn.classList.add("hidden");
+      }
+    }
+
+    /* =================================================================
+       10. MODALS, AUTH GATE & BRUTE-FORCE COOLDOWN
+    ================================================================== */
+    let failedAttempts = 0;
+    let lockoutTimer = null;
+
+    function openAuthModal() {
+      if (isAdmin) {
+        openManagerModal("releases");
+        return;
+      }
+      document.getElementById("authAlert").classList.add("hidden");
+      document.getElementById("authModal").classList.add("open");
+      setTimeout(() => document.getElementById("authPwInput").focus(), 80);
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+    }
+
+    function openManagerModal(tab = "releases") {
+      populateSettingsForm();
+      updateStorageReadout();
+      renderManagerLists();
+      document.getElementById("managerModal").classList.add("open");
+      switchMgrTab(tab);
+    }
+
+    function closeManagerModal() {
+      document.getElementById("managerModal").classList.remove("open");
+    }
+
+    function switchMgrTab(tab) {
+      document.querySelectorAll(".mgr-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      document.querySelectorAll(".mgr-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tab}`);
+      });
+    }
+
+    function lockAdmin() {
+      isAdmin = false;
+      try { sessionStorage.removeItem(SS_ADMIN_KEY); } catch {}
+      closeManagerModal();
+      renderAll();
+      showToast("Admin Mode locked. Returned to Visitor Mode.", "info");
+    }
+
+    function openReleaseDetails(id) {
+      const r = appState.releases.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById("detModalTitle").textContent = r.title;
+      const banner = r.banner || makeHudBanner(r.title, r.category);
+      document.getElementById("detModalBody").innerHTML = `
+        <img src="${banner}" alt="${escapeHtml(r.title)}" style="width:100%; border-radius:12px; border:1px solid rgba(0,229,255,0.28); margin-bottom:0.9rem;" />
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.7rem;">
+          <span class="badge ${getStatusBadgeClass(r.status)}">${escapeHtml(r.status)}</span>
+          <span class="badge badge-cat">${escapeHtml(r.category)}</span>
+          ${r.date ? `<span class="badge badge-cat">${escapeHtml(r.date.replace("T", " "))}</span>` : ""}
+        </div>
+        <p style="font-size:0.9rem; color:#cbd5e1; margin-bottom:1rem;">${escapeHtml(r.desc || "")}</p>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          ${r.url ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener" class="btn-primary">Open Link / Watch</a>` : ""}
+          <button type="button" class="btn-secondary" id="detZoomBtn">Zoom Banner</button>
+        </div>
+      `;
+      document.getElementById("detZoomBtn").addEventListener("click", () => {
+        closeDetailsModal();
+        openBannerLightbox(r.title, `${r.category} • ${r.status}`, banner);
+      });
+      document.getElementById("detailsModal").classList.add("open");
+    }
+
+    function closeDetailsModal() {
+      document.getElementById("detailsModal").classList.remove("open");
+    }
+
+    function populateSettingsForm() {
+      const s = appState.settings;
+      document.getElementById("setStudioName").value = s.studioName || "";
+      document.getElementById("setYouTubeUrl").value = s.youtubeUrl || "";
+      document.getElementById("setTagline").value = s.tagline || "";
+      document.getElementById("setSpotTitle").value = s.spotTitle || "";
+      document.getElementById("setSpotDate").value = s.spotDate || "";
+      document.getElementById("setSpotDesc").value = s.spotDesc || "";
+    }
+
+    /* =================================================================
+       11. EVENT LISTENERS
+    ================================================================== */
+    document.getElementById("headerAdminBtn").addEventListener("click", openAuthModal);
+    document.getElementById("gateUnlockBtn").addEventListener("click", openAuthModal);
+    document.getElementById("authCloseBtn").addEventListener("click", closeAuthModal);
+    document.getElementById("mgrCloseBtn").addEventListener("click", closeManagerModal);
+    document.getElementById("detCloseBtn").addEventListener("click", closeDetailsModal);
+    document.getElementById("mgrLockBtn").addEventListener("click", lockAdmin);
+    document.getElementById("openManagerQuickBtn").addEventListener("click", () => openManagerModal("files"));
+    document.getElementById("spotManageBtn").addEventListener("click", () => openManagerModal("settings"));
+    document.getElementById("mgrQuickUploadBtn").addEventListener("click", () => {
+      closeManagerModal();
+      document.getElementById("file-hub-section").scrollIntoView({ behavior: "smooth" });
+    });
+
+    function goToAddFiles() {
+      document.getElementById("file-hub-section").scrollIntoView({ behavior: "smooth" });
+      if (!isAdmin) setTimeout(openAuthModal, 320);
+    }
+    document.getElementById("headerAddFilesBtn").addEventListener("click", goToAddFiles);
+    document.getElementById("heroAddFilesBtn").addEventListener("click", goToAddFiles);
+
+    document.getElementById("heroPreviewBtn").addEventListener("click", () => {
+      const featured = appState.releases.find(r => r.id === appState.settings.spotlightId) || appState.releases[0];
+      if (featured) openReleaseDetails(featured.id);
+    });
+    document.getElementById("spotOpenBtn").addEventListener("click", () => {
+      const featured = appState.releases.find(r => r.id === appState.settings.spotlightId) || appState.releases[0];
+      if (featured) openReleaseDetails(featured.id);
+    });
+
+    // Guide toggle
+    document.getElementById("guideToggleBtn").addEventListener("click", () => {
+      const body = document.getElementById("guideBody");
+      const hidden = body.classList.toggle("hidden");
+      document.getElementById("guideToggleBtn").setAttribute("aria-expanded", String(!hidden));
+      document.getElementById("guideToggleLabel").textContent = hidden ? "Show ▼" : "Hide ▲";
+    });
+
+    // Search & filter tabs
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.trim();
+      renderReleases();
+      renderFiles();
+    });
+    document.querySelectorAll(".filter-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-tab").forEach(b => b.classList.toggle("active", b.dataset.filter === activeFilter));
+        renderReleases();
+        renderFiles();
+      });
+    });
+
+    // Manager tabs
+    document.querySelectorAll(".mgr-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchMgrTab(btn.dataset.tab));
+    });
+
+    // Auth modal show/hide password
+    document.getElementById("authPwToggleBtn").addEventListener("click", () => {
+      const inp = document.getElementById("authPwInput");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      document.getElementById("authPwToggleBtn").textContent = show ? "Hide" : "Show";
+    });
+
+    // Auth submission with 5-attempt / 30s lockout
+    document.getElementById("authForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (lockoutTimer) return;
+      const inp = document.getElementById("authPwInput");
+      const alertBox = document.getElementById("authAlert");
+      const card = document.getElementById("authCard");
+      const storedHash = await getStoredPasswordHash();
+
+      if (sha256(inp.value) === storedHash) {
+        failedAttempts = 0;
+        isAdmin = true;
+        try { sessionStorage.setItem(SS_ADMIN_KEY, "1"); } catch {}
+        inp.value = "";
+        alertBox.classList.add("hidden");
+        closeAuthModal();
+        renderAll();
+        showToast("Admin Mode unlocked successfully", "success");
+      } else {
+        failedAttempts++;
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+        alertBox.classList.remove("hidden");
+
+        if (failedAttempts >= 5) {
+          let secondsLeft = 30;
+          const submitBtn = document.getElementById("authSubmitBtn");
+          inp.disabled = true;
+          submitBtn.disabled = true;
+          alertBox.textContent = `Too many failed attempts. Locked for ${secondsLeft}s.`;
+          lockoutTimer = setInterval(() => {
+            secondsLeft--;
+            if (secondsLeft <= 0) {
+              clearInterval(lockoutTimer);
+              lockoutTimer = null;
+              failedAttempts = 0;
+              inp.disabled = false;
+              submitBtn.disabled = false;
+              alertBox.classList.add("hidden");
+            } else {
+              alertBox.textContent = `Too many failed attempts. Locked for ${secondsLeft}s.`;
+            }
+          }, 1000);
+        } else {
+          alertBox.textContent = `Incorrect password. Attempt ${failedAttempts} of 5.`;
+        }
+      }
+    });
+
+    // Dropzone & File Upload Form
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    dropZone.addEventListener("click", () => fileInput.click());
+    dropZone.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+    });
+    fileInput.addEventListener("change", e => setPendingFiles(e.target.files));
+    ["dragenter", "dragover"].forEach(ev => dropZone.addEventListener(ev, e => {
+      e.preventDefault();
+      dropZone.classList.add("drag-active");
+    }));
+    ["dragleave", "drop"].forEach(ev => dropZone.addEventListener(ev, e => {
+      e.preventDefault();
+      dropZone.classList.remove("drag-active");
+    }));
+    dropZone.addEventListener("drop", e => {
+      if (e.dataTransfer && e.dataTransfer.files) setPendingFiles(e.dataTransfer.files);
+    });
+    document.getElementById("clearSelectedFilesBtn").addEventListener("click", () => {
+      fileInput.value = "";
+      setPendingFiles([]);
+    });
+
+    document.getElementById("uploadFileForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!pendingUploadFiles.length) {
+        return showToast("Please select at least one file first.", "warn");
+      }
+      const customTitle = document.getElementById("ufTitle").value.trim();
+      const category = document.getElementById("ufCategory").value;
+      const tags = document.getElementById("ufTags").value.trim();
+      const notes = document.getElementById("ufNotes").value.trim();
+
+      for (const file of pendingUploadFiles) {
+        const id = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+        const savedInDb = await dbPut("blobs", id, file);
+        let thumb = "";
+        let dataUrl = "";
+        if ((file.type || "").startsWith("image/") && file.size < 1500000) {
+          thumb = await new Promise(res => {
+            const fr = new FileReader();
+            fr.onload = () => res(String(fr.result || ""));
+            fr.onerror = () => res("");
+            fr.readAsDataURL(file);
+          });
+        }
+        if (!savedInDb && file.size < 1000000) {
+          dataUrl = thumb || await new Promise(res => {
+            const fr = new FileReader();
+            fr.onload = () => res(String(fr.result || ""));
+            fr.onerror = () => res("");
+            fr.readAsDataURL(file);
+          });
+        }
+        filesMeta.unshift({
+          id,
+          title: pendingUploadFiles.length === 1 && customTitle ? customTitle : file.name.replace(/\.[^/.]+$/, ""),
+          fileName: file.name,
+          mime: file.type || "application/octet-stream",
+          size: file.size,
+          category,
+          tags,
+          notes,
+          thumb,
+          dataUrl,
+          createdAt: Date.now()
+        });
+      }
+
+      await persistFilesMeta();
+      const count = pendingUploadFiles.length;
+      fileInput.value = "";
+      e.target.reset();
+      setPendingFiles([]);
+      renderAll();
+      showToast(`Saved ${count} file${count === 1 ? "" : "s"} to Harshit Studio Hub`, "success");
+    });
+
+    // Release Form
+    document.getElementById("releaseForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const editId = document.getElementById("relEditId").value;
+      const title = document.getElementById("relTitle").value.trim();
+      const category = document.getElementById("relCategory").value;
+      const status = document.getElementById("relStatus").value;
+      const date = document.getElementById("relDate").value;
+      const url = document.getElementById("relUrl").value.trim();
+      const tags = document.getElementById("relTags").value.split(",").map(t => t.trim()).filter(Boolean);
+      const desc = document.getElementById("relDesc").value.trim();
+      const color = status === "LIVE" ? "#10b981" : status === "BETA" ? "#f59e0b" : status === "YOUTUBE" ? "#f43f5e" : "#00e5ff";
+
+      if (editId) {
+        const idx = appState.releases.findIndex(r => r.id === editId);
+        if (idx >= 0) {
+          appState.releases[idx] = {
+            ...appState.releases[idx],
+            title, category, status, date, url, tags, desc,
+            banner: makeHudBanner(title, `${category} • ${status}`, color, "#3b82f6")
+          };
+        }
+        showToast(`Updated "${title}"`, "success");
+      } else {
+        appState.releases.unshift({
+          id: "rel-" + Date.now(),
+          title, category, status, date, url, tags, desc,
+          banner: makeHudBanner(title, `${category} • ${status}`, color, "#3b82f6")
+        });
+        showToast(`Added release "${title}"`, "success");
+      }
+
+      document.getElementById("relEditId").value = "";
+      document.getElementById("relSubmitBtn").textContent = "Add Release Card";
+      document.getElementById("relCancelEditBtn").classList.add("hidden");
+      e.target.reset();
+      await persistState();
+      renderAll();
+    });
+
+    document.getElementById("relCancelEditBtn").addEventListener("click", () => {
+      document.getElementById("releaseForm").reset();
+      document.getElementById("relEditId").value = "";
+      document.getElementById("relSubmitBtn").textContent = "Add Release Card";
+      document.getElementById("relCancelEditBtn").classList.add("hidden");
+    });
+
+    // Settings Form
+    document.getElementById("settingsForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      appState.settings.studioName = document.getElementById("setStudioName").value.trim() || "Harshit Official Studio";
+      appState.settings.youtubeUrl = document.getElementById("setYouTubeUrl").value.trim() || "https://www.youtube.com/";
+      appState.settings.tagline = document.getElementById("setTagline").value.trim();
+      appState.settings.spotTitle = document.getElementById("setSpotTitle").value.trim();
+      appState.settings.spotDate = document.getElementById("setSpotDate").value;
+      appState.settings.spotDesc = document.getElementById("setSpotDesc").value.trim();
+      await persistState();
+      renderAll();
+      showToast("Studio settings saved", "success");
+    });
+
+    // Change Password Form
+    document.getElementById("changePwForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const cur = document.getElementById("cpCurrent").value;
+      const nw = document.getElementById("cpNew").value;
+      const cf = document.getElementById("cpConfirm").value;
+      const activeHash = await getStoredPasswordHash();
+
+      if (sha256(cur) !== activeHash) {
+        return showToast("Current password is incorrect", "error");
+      }
+      if (nw !== cf) {
+        return showToast("New password and confirmation do not match", "warn");
+      }
+      await setStoredPasswordHash(sha256(nw));
+      e.target.reset();
+      showToast("Password updated. Export index.html to publish it.", "success");
+    });
+
+    // Reset Demo Data (double click confirmation — no alert/confirm dialogs)
+    let resetArmed = false;
+    document.getElementById("resetDemoBtn").addEventListener("click", async e => {
+      if (!resetArmed) {
+        resetArmed = true;
+        e.target.textContent = "Click Again to Confirm Reset";
+        setTimeout(() => {
+          resetArmed = false;
+          e.target.textContent = "Reset Demo Data";
+        }, 4000);
+        return;
+      }
+      resetArmed = false;
+      e.target.textContent = "Reset Demo Data";
+      appState = getDefaultState();
+      await persistState();
+      renderAll();
+      showToast("Demo releases and settings restored", "info");
+    });
+
+    // Export Updated index.html (Safely embeds state and SHA-256 hash only)
+    document.getElementById("exportHtmlBtn").addEventListener("click", async () => {
+      const hash = await getStoredPasswordHash();
+      const safeJson = JSON.stringify(appState).replace(/<\/script/gi, "<\\/script");
+      let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      html = html.replace(
+        /\/\*__CONFIG_START__\*\/[\s\S]*?\/\*__CONFIG_END__\*\//,
+        `/*__CONFIG_START__*/\n    const EMBEDDED_PASSWORD_HASH = "${hash}";\n    /*__CONFIG_END__*/`
+      );
+      html = html.replace(
+        /\/\*__DATA_START__\*\/[\s\S]*?\/\*__DATA_END__\*\//,
+        `/*__DATA_START__*/\n    const EMBEDDED_STATE = ${safeJson};\n    /*__DATA_END__*/`
+      );
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Updated index.html downloaded for GitHub Pages", "success");
+    });
+
+    // Export & Import JSON Backup
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" }));
+      a.download = "harshit-studio-backup.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("JSON backup downloaded", "success");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (parsed && parsed.settings && Array.isArray(parsed.releases)) {
+            appState = parsed;
+            await persistState();
+            renderAll();
+            showToast("JSON backup imported successfully", "success");
+          } else {
+            showToast("Invalid backup format", "error");
+          }
+        } catch {
+          showToast("Could not parse JSON file", "error");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // Close modals when clicking backdrop
+    ["authModal", "managerModal", "detailsModal"].forEach(id => {
+      document.getElementById(id).addEventListener("click", e => {
+        if (e.target.id === id) e.target.classList.remove("open");
+      });
+    });
+
+    /* =================================================================
+       12. APPLICATION BOOT
+    ================================================================== */
+    (async function boot() {
+      try { isAdmin = sessionStorage.getItem(SS_ADMIN_KEY) === "1"; } catch {}
+      idb = await openDatabase();
+      appState = await loadAppState();
+      filesMeta = await loadFilesMeta();
+      applyPageZoom(pageZoom, false);
+      renderAll();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
